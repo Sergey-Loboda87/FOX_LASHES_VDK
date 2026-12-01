@@ -14,12 +14,27 @@
 
 - `index.html` — разметка страницы;
 - `css/style.css` — стили, дизайн-токены и адаптив;
-- `js/main.js` — меню, карусель работ, модальные окна и лайтбокс портфолио.
+- `js/main.js` — меню, карусель работ, модальные окна и лайтбокс портфолио;
+- `worker/` — Cloudflare Worker для показа свободных окон из Google Calendar.
 
 ## Сайт
 
 - GitHub Pages: https://sergey-loboda87.github.io/foxlashes-vdk/
 - Короткий адрес: https://fox-lashes-vdk.vercel.app/ (после обновления деплоя Vercel)
+
+## Свободные окна
+
+Секция `#schedule` показывает свободные окна из Google Calendar без онлайн-записи:
+клиент видит окно и пишет в WhatsApp.
+
+Чтобы включить:
+
+1. Настройте сервисный аккаунт Google и Cloudflare Worker по инструкции
+   [`worker/README.md`](worker/README.md).
+2. В `index.html` укажите URL Worker в `data-endpoint` у блока `.slots`.
+3. Секция и пункт меню «Запись» появятся автоматически.
+
+Пока `data-endpoint` пустой, секция скрыта и на сайте ничего не меняется.
 
 ## Локальный запуск
 

@@ -53,6 +53,7 @@
                 <ul class="nav__list">
                     <li><a class="nav__link" href="#work">Мои работы</a></li>
                     <li><a class="nav__link" href="#prise">Стоимость</a></li>
+                    <li><a class="nav__link" href="#schedule" data-schedule-link hidden>Запись</a></li>
                     <li><a class="nav__link" href="#feedback">Отзывы</a></li>
                     <li><a class="nav__link" href="#faq">Вопросы</a></li>
                     <li><a class="nav__link" href="#contacts">Контакты</a></li>
@@ -304,6 +305,30 @@
                             <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
                         </svg>
                     </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Свободные окна -->
+        <section class="section" id="schedule" aria-labelledby="schedule-title" hidden>
+            <div class="container">
+                <div class="section__head">
+                    <p class="section__kicker">Запись</p>
+                    <h2 class="section__title" id="schedule-title">Свободные окна</h2>
+                    <p class="section__subtitle">Занятость из рабочего календаря — в реальном времени</p>
+                </div>
+
+                <div class="slots" data-slots data-endpoint="">
+                    <!-- После деплоя Worker укажите URL, например:
+                         data-endpoint="https://foxlashes-slots.example.workers.dev/" -->
+                    <div class="slots__status" data-slots-status role="status" aria-live="polite">
+                        Загружаем свободные окна…
+                    </div>
+                    <div class="slots__days" data-slots-days></div>
+                    <button class="slots__retry" type="button" data-slots-retry hidden>Обновить расписание</button>
+                    <p class="slots__note">
+                        Время владивостокское. Нажмите на окно — откроется WhatsApp с готовым сообщением.
+                    </p>
                 </div>
             </div>
         </section>

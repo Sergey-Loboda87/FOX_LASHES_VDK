@@ -905,6 +905,136 @@ h1, h2, h3, h4 {
     background: var(--gold);
 }
 
+/* ---------- Свободные окна ---------- */
+.slots {
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    background: linear-gradient(160deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .015));
+    border: 1px solid rgba(240, 207, 116, .16);
+    border-radius: calc(var(--radius) + 6px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+}
+
+.slots__status {
+    padding: .5rem 0;
+    text-align: center;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.slots__days {
+    display: grid;
+    gap: clamp(1.4rem, 3vw, 2rem);
+}
+
+.slots__day {
+    display: grid;
+    gap: .75rem;
+}
+
+.slots__day-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .55rem;
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.9vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--gold);
+}
+
+.slots__day-title span {
+    font-family: var(--font-body);
+    font-size: .72rem;
+    font-weight: 400;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.slots__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: .6rem;
+}
+
+.slot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    min-height: 54px;
+    padding: .8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(240, 207, 116, .055);
+    color: var(--text);
+    transition: background .25s ease, border-color .25s ease, transform .25s var(--ease-out);
+}
+
+.slot:hover {
+    background: rgba(240, 207, 116, .14);
+    border-color: rgba(240, 207, 116, .6);
+    transform: translateY(-2px);
+}
+
+.slot__time {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--gold);
+}
+
+.slot__cta {
+    font-size: .72rem;
+    letter-spacing: .03em;
+    white-space: nowrap;
+    color: var(--muted);
+}
+
+.slot:hover .slot__cta {
+    color: var(--text);
+}
+
+.slots__retry {
+    display: block;
+    margin: 1rem auto 0;
+    padding: .55rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(240, 207, 116, .06);
+    color: var(--gold);
+    font-size: .82rem;
+    transition: background .25s ease;
+}
+
+.slots__retry:hover {
+    background: rgba(240, 207, 116, .14);
+}
+
+.slots__empty {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+.slots__empty a {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.slots__note {
+    margin-top: 1.2rem;
+    text-align: center;
+    font-size: .82rem;
+    font-style: italic;
+    color: var(--muted);
+}
+
 /* ---------- Вопросы ---------- */
 .faq__grid {
     display: grid;
@@ -1731,6 +1861,7 @@ html {
 
     /* На планшетах и телефонах убираем дорогой blur у карточек */
     .price-board,
+    .slots,
     .review-card,
     .faq__btn,
     .contacts__info,
@@ -1751,6 +1882,10 @@ html {
     .price-board {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.25rem;
+        padding: 1.1rem;
+    }
+
+    .slots {
         padding: 1.1rem;
     }
 

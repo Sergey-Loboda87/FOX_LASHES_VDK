@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <title>Worker logic test</title>
+</head>
+
+<body>
+    <!-- ++ Лобода С.А., 01.12.2026 -->
+    <pre id="out">running…</pre>
+    <script type="module">
+        import { computeAvailability } from './worker.js';
+
+        const config = {
+            timeZone: 'Asia/Vladivostok',
+            offsetMinutes: 600,
+            offsetMs: 600 * 60000,
+            workStart: { hours: 10, minutes: 0 },
+            workEnd: { hours: 20, minutes: 0 },
+            workdays: new Set([1, 2, 3, 4, 5, 6]),
+            minSlotMinutes: 120,
+            stepMinutes: 60,
+            bufferMinutes: 0,
+            daysAhead: 3,
+            minNoticeMinutes: 0,
+            maxSlotsPerDay: 8
+        };
+
+        // 2026-12-01 00:00 UTC = 10:00 во Владивостоке, вторник.
+        const now = Date.UTC(2026, 11, 1, 0, 0, 0);
+        // Занято 12:00–14:00 по Владивостоку = 02:00–04:00 UTC.
+        const busy = [{
+            start: Date.UTC(2026, 11, 1, 2, 0, 0),
+            end: Date.UTC(2026, 11, 1, 4, 0, 0)
+        }];
+
+        const result = computeAvailability({ busy, now, config });
+        const firstDay = result.days[0];
+        const slots = firstDay ? firstDay.slots.length : 0;
+
+        const output = [
+            JSON.stringify(result, null, 2),
+            '',
+            slots === 6 ? 'PASS: expected 6 slots on the first day' : 'FAIL: expected 6 slots, got ' + slots
+        ];
+
+        document.getElementById('out').textContent = output.join('\n');
+    </script>
+    <!-- -- Лобода С.А., 01.12.2026 -->
+</body>
+
+</html>

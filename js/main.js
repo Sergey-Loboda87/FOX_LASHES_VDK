@@ -377,7 +377,7 @@
 
     /* ---------- Появление блоков при прокрутке ---------- */
     var revealTargets = document.querySelectorAll(
-        '.section__head, .price-card, .faq__btn, .review-card, .cert-card, .contacts__info, .contacts__map, .cta__inner'
+        '.section__head, .price-group, .faq__btn, .review-card, .cert-card, .contacts__info, .contacts__map, .cta__inner'
     );
 
     if (revealTargets.length) {

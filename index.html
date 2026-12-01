@@ -694,6 +694,42 @@
         </article>
     </dialog>
 
+    <!-- Просмотр работ -->
+    <dialog class="lightbox" id="lightbox" aria-label="Просмотр работы мастера">
+        <div class="lightbox__frame">
+            <button class="lightbox__close" type="button" data-lightbox-close aria-label="Закрыть просмотр">
+                &#10005;
+            </button>
+
+            <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev
+                aria-label="Предыдущая работа">
+                <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+
+            <figure class="lightbox__figure">
+                <div class="lightbox__media">
+                    <img class="lightbox__img" src="css/img/Slide/slide_1.jpg" width="350" height="350"
+                        alt="Работа мастера: наращивание ресниц" decoding="async">
+                </div>
+                <figcaption class="lightbox__caption">
+                    <span class="lightbox__counter" data-lightbox-counter aria-live="polite">1 / 14</span>
+                    <span class="lightbox__hint">Стрелки или свайп</span>
+                </figcaption>
+            </figure>
+
+            <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next
+                aria-label="Следующая работа">
+                <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+    </dialog>
+
     <!-- Плавающая кнопка WhatsApp -->
     <a class="whatsapp-fab" href="https://wa.me/79143300630" target="_blank" rel="noopener"
         aria-label="Написать в WhatsApp">

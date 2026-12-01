@@ -279,7 +279,7 @@
 
             /* Автопрокрутка «туда-обратно» */
             var autoStep = function () {
-                if (paused || userPaused || document.hidden) {
+                if (paused || userPaused || document.hidden || document.querySelector('dialog[open]')) {
                     return;
                 }
 
@@ -373,6 +373,183 @@
                 update();
             });
         }
+    }
+
+    /* ---------- Лайтбокс портфолио ---------- */
+    var lightbox = document.getElementById('lightbox');
+    var lightboxSlides = document.querySelectorAll('.slide');
+
+    if (lightbox && lightboxSlides.length) {
+        var lightboxImg = lightbox.querySelector('.lightbox__img');
+        var lightboxCounter = lightbox.querySelector('[data-lightbox-counter]');
+        var lightboxPrev = lightbox.querySelector('[data-lightbox-prev]');
+        var lightboxNext = lightbox.querySelector('[data-lightbox-next]');
+        var lightboxClose = lightbox.querySelector('[data-lightbox-close]');
+        var lightboxFrame = lightbox.querySelector('.lightbox__frame');
+        var preloaded = {};
+        var lightboxIndex = 0;
+
+        var lightboxItems = Array.prototype.map.call(lightboxSlides, function (slide, index) {
+            var image = slide.querySelector('img');
+
+            slide.setAttribute('role', 'button');
+            slide.setAttribute('tabindex', '0');
+            slide.setAttribute('aria-label', 'Открыть работу ' + (index + 1));
+
+            return {
+                src: image ? image.getAttribute('src') : '',
+                alt: image ? (image.getAttribute('alt') || 'Работа мастера') : 'Работа мастера'
+            };
+        });
+
+        var preloadLightboxImage = function (index) {
+            var item = lightboxItems[index];
+
+            if (!item || !item.src || preloaded[item.src]) {
+                return;
+            }
+
+            var preload = new Image();
+            preload.src = item.src;
+            preloaded[item.src] = preload;
+        };
+
+        var renderLightbox = function () {
+            var item = lightboxItems[lightboxIndex];
+
+            if (!item || !lightboxImg) {
+                return;
+            }
+
+            lightboxImg.setAttribute('src', item.src);
+            lightboxImg.setAttribute('alt', item.alt);
+
+            if (lightboxCounter) {
+                lightboxCounter.textContent = (lightboxIndex + 1) + ' / ' + lightboxItems.length;
+            }
+
+            preloadLightboxImage((lightboxIndex + 1) % lightboxItems.length);
+            preloadLightboxImage((lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length);
+        };
+
+        var openLightbox = function (index) {
+            lightboxIndex = index;
+            renderLightbox();
+
+            if (typeof lightbox.showModal === 'function' && !lightbox.open) {
+                lightbox.showModal();
+            } else {
+                lightbox.setAttribute('open', '');
+            }
+
+            syncBodyLock();
+        };
+
+        var closeLightbox = function () {
+            if (typeof lightbox.close === 'function' && lightbox.open) {
+                lightbox.close();
+            } else {
+                lightbox.removeAttribute('open');
+                syncBodyLock();
+            }
+        };
+
+        var moveLightbox = function (step) {
+            lightboxIndex = (lightboxIndex + step + lightboxItems.length) % lightboxItems.length;
+            renderLightbox();
+        };
+
+        Array.prototype.forEach.call(lightboxSlides, function (slide, index) {
+            slide.addEventListener('click', function () {
+                openLightbox(index);
+            });
+
+            slide.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openLightbox(index);
+                }
+            });
+        });
+
+        if (lightboxPrev) {
+            lightboxPrev.addEventListener('click', function () {
+                moveLightbox(-1);
+            });
+        }
+
+        if (lightboxNext) {
+            lightboxNext.addEventListener('click', function () {
+                moveLightbox(1);
+            });
+        }
+
+        if (lightboxClose) {
+            lightboxClose.addEventListener('click', closeLightbox);
+        }
+
+        if (lightboxFrame) {
+            lightboxFrame.addEventListener('click', function (event) {
+                if (event.target === lightboxFrame) {
+                    closeLightbox();
+                }
+            });
+
+            var swipeStart = null;
+
+            lightboxFrame.addEventListener('pointerdown', function (event) {
+                if (event.pointerType === 'mouse' || event.target.closest('button')) {
+                    return;
+                }
+
+                swipeStart = { x: event.clientX, y: event.clientY };
+            }, { passive: true });
+
+            lightboxFrame.addEventListener('pointerup', function (event) {
+                if (!swipeStart) {
+                    return;
+                }
+
+                var deltaX = event.clientX - swipeStart.x;
+                var deltaY = event.clientY - swipeStart.y;
+
+                swipeStart = null;
+
+                if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                    moveLightbox(deltaX < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+
+            lightboxFrame.addEventListener('pointercancel', function () {
+                swipeStart = null;
+            });
+        }
+
+        lightbox.addEventListener('click', function (event) {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        lightbox.addEventListener('close', syncBodyLock);
+
+        lightbox.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                moveLightbox(1);
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                moveLightbox(-1);
+            } else if (event.key === 'Home') {
+                event.preventDefault();
+                lightboxIndex = 0;
+                renderLightbox();
+            } else if (event.key === 'End') {
+                event.preventDefault();
+                lightboxIndex = lightboxItems.length - 1;
+                renderLightbox();
+            }
+        });
     }
 
     /* ---------- Появление блоков при прокрутке ---------- */

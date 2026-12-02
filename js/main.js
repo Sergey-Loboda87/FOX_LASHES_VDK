@@ -20,12 +20,12 @@
         window.addEventListener('scroll', onScroll, { passive: true });
     }
 
-    /* Плавающая кнопка WhatsApp появляется после первого экрана */
-    var whatsappFab = document.querySelector('.whatsapp-fab');
+    /* Плавающая кнопка MAX появляется после первого экрана */
+    var maxFab = document.querySelector('.max-fab');
 
-    if (whatsappFab) {
+    if (maxFab) {
         var syncFab = function () {
-            whatsappFab.classList.toggle('is-visible', window.scrollY > 420);
+            maxFab.classList.toggle('is-visible', window.scrollY > 420);
         };
 
         syncFab();
@@ -566,7 +566,7 @@
         var slotsOffsetMinutes = 600;
         var slotsLoading = false;
         var slotsLoadedAt = 0;
-        var whatsappBase = 'https://wa.me/79143300630';
+        var maxBase = 'https://max.ru/u/f9LHodD0cOKMUfvi2y_x4ZEDL5f0-G-SaUr751ppGRwcWLAMjtxfZ4sRj14';
 
         var setSlotsStatus = function (text, hidden) {
             if (!slotsStatus) {
@@ -626,12 +626,10 @@
             }).format(new Date(iso));
         };
 
-        var slotWhatsappUrl = function (label, slot) {
-            var message = 'Здравствуйте! Хочу записаться на наращивание ресниц: '
-                + label.title + ', ' + label.date + ', '
-                + formatSlotTime(slot.start) + '–' + formatSlotTime(slot.end) + '.';
-
-            return whatsappBase + '?text=' + encodeURIComponent(message);
+        /* MAX не поддерживает предзаполнение сообщения для личного профиля,
+           поэтому ссылка ведёт в чат, а время клиент указывает сам. */
+        var slotMaxUrl = function () {
+            return maxBase;
         };
 
         var renderSlots = function (data) {
@@ -647,7 +645,7 @@
                 var empty = document.createElement('div');
                 empty.className = 'slots__empty';
                 empty.innerHTML = 'Свободных окон пока нет. Напишите в '
-                    + '<a href="' + whatsappBase + '" target="_blank" rel="noopener">WhatsApp</a>'
+                    + '<a href="' + maxBase + '" target="_blank" rel="noopener">MAX</a>'
                     + ' — подберём удобное время.';
                 slotsDays.appendChild(empty);
                 return;
@@ -676,7 +674,7 @@
                 day.slots.forEach(function (slot) {
                     var link = document.createElement('a');
                     link.className = 'slot';
-                    link.href = slotWhatsappUrl(label, slot);
+                    link.href = slotMaxUrl();
                     link.target = '_blank';
                     link.rel = 'noopener';
 
@@ -774,7 +772,7 @@
 
     /* ---------- Появление блоков при прокрутке ---------- */
     var revealTargets = document.querySelectorAll(
-        '.section__head, .price-group, .faq__btn, .review-card, .cert-card, .contacts__info, .contacts__map, .cta__inner'
+        '.section__head, .feature-card, .price-group, .faq__btn, .review-card, .cert-card, .contacts__info, .contacts__map, .cta__inner'
     );
 
     if (revealTargets.length) {
